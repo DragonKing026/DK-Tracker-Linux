@@ -46,7 +46,7 @@ jobs:
           desktop-file-validate data/*.desktop
       - name: Klucz podpisujący repozytorium
         id: gpg
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
           gpg_private_key: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
       - name: Repozytorium Flathub w świeżej instalacji
@@ -127,7 +127,7 @@ jobs:
         with:
           name: poswiadczenie
       - name: Wydanie na GitHubie z paczką
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             io.github.dragonking026.DK-Tracker-Linux-${{ github.ref_name }}.flatpak
