@@ -208,11 +208,13 @@ def test_release_runs_only_for_version_tags():
     assert tag_check < key
 
 
-def test_one_click_release_tags_main_only_after_the_tests():
+def test_new_version_on_main_is_tagged_only_after_the_tests():
     data = workflow("wydaj.yml")
-    assert data[True] == {"workflow_dispatch": None}
+    assert data[True] == {"push": {"branches": ["main"]}, "workflow_dispatch": None}
     assert data["permissions"] == {"contents": "read"}
-    assert data["jobs"]["testy"]["if"] == "github.ref == 'refs/heads/main'"
+    assert data["jobs"]["wersja"]["if"] == "github.ref == 'refs/heads/main'"
+    assert data["jobs"]["testy"]["needs"] == "wersja"
+    assert data["jobs"]["testy"]["if"] == "needs.wersja.outputs.wydaj == 'true'"
     assert data["jobs"]["testy"]["uses"] == "./.github/workflows/testy.yml"
     assert data["jobs"]["tag"]["needs"] == "testy"
     script = data["jobs"]["tag"]["steps"][-1]["run"]
