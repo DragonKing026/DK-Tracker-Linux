@@ -83,7 +83,7 @@ Popup {
                 Layout.preferredWidth: 15
                 Layout.preferredHeight: 15
             }
-            Label {
+            PlainLabel {
                 objectName: "calendarPopupHours"
                 Layout.fillWidth: true
                 text: bubble.hours

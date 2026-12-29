@@ -33,7 +33,7 @@ Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
             }
-            Label {
+            PlainLabel {
                 text: app.texts.appName || "DK Tracker"
                 font.weight: Font.Bold
                 font.pixelSize: 15
@@ -96,7 +96,7 @@ Rectangle {
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
             }
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 text: side.text
                 font.weight: side.active ? Font.DemiBold : Font.Normal

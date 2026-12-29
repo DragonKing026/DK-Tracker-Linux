@@ -76,7 +76,7 @@ Popup {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 text: app.texts.editEntry || ""
                 font.pixelSize: 18
@@ -113,7 +113,7 @@ Popup {
                     Layout.preferredWidth: 16
                     Layout.preferredHeight: 16
                 }
-                Label {
+                PlainLabel {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: app.texts.errExported || ""
@@ -157,18 +157,18 @@ Popup {
                         objectName: "editBegin"
                         enabled: !dialog.locked
                     }
-                    Label { text: "–"; color: app.palette.muted }
+                    PlainLabel { text: "–"; color: app.palette.muted }
                     TimeField {
                         id: end
                         objectName: "editEnd"
                         enabled: !dialog.locked
                     }
-                    Label {
+                    PlainLabel {
                         Layout.leftMargin: 8
                         text: app.texts.editDuration || ""
                         color: app.palette.muted
                     }
-                    Label {
+                    PlainLabel {
                         objectName: "editDuration"
                         font.weight: Font.DemiBold
                         color: app.palette.fg
@@ -220,7 +220,7 @@ Popup {
                         tip: dialog.billable ? (app.texts.billableRowOn || "") : (app.texts.billableRowOff || "")
                         onClicked: dialog.billable = !dialog.billable
                     }
-                    Label {
+                    PlainLabel {
                         text: dialog.billable ? (app.texts.billableYes || "") : (app.texts.billableNo || "")
                         color: app.palette.muted
                     }
@@ -251,7 +251,7 @@ Popup {
                 FormRow {
                     visible: (dialog.editor.breakTime || "") !== ""
                     label: app.texts.editBreak || ""
-                    Label {
+                    PlainLabel {
                         Layout.topMargin: 8
                         text: dialog.editor.breakTime || ""
                         color: app.palette.fg
@@ -282,7 +282,7 @@ Popup {
             }
         }
 
-        Label {
+        PlainLabel {
             objectName: "editError"
             visible: (dialog.editor.error || "") !== ""
             Layout.fillWidth: true

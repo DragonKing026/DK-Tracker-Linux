@@ -61,10 +61,9 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             spacing: 4
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 text: block.b.description
-                textFormat: Text.PlainText
                 elide: Text.ElideRight
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
@@ -79,7 +78,7 @@ Item {
                 Layout.preferredHeight: 12
             }
         }
-        Label {
+        PlainLabel {
             visible: block.height - block.inset > 34
             Layout.fillWidth: true
             text: block.b.project
@@ -87,7 +86,7 @@ Item {
             font.pixelSize: 11
             color: app.palette.muted
         }
-        Label {
+        PlainLabel {
             visible: block.height - block.inset > 50
             Layout.fillWidth: true
             text: block.dragging ? block.hoursText() : block.b.hours + "  ·  " + block.b.time

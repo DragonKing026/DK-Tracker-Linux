@@ -26,7 +26,7 @@ SpinBox {
         implicitWidth: 34
         radius: 4
         color: over ? app.palette.control_hover : app.palette.control
-        Label { anchors.centerIn: parent; text: parent.sign; font.pixelSize: 16; color: app.palette.fg }
+        PlainLabel { anchors.centerIn: parent; text: parent.sign; font.pixelSize: 16; color: app.palette.fg }
         HoverHandler { cursorShape: Qt.PointingHandCursor }
     }
     down.indicator: Step {

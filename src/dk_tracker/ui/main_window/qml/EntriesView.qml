@@ -30,7 +30,7 @@ Rectangle {
             ScrollBar.vertical: Scroller { objectName: "entriesScroll" }
             onAtYEndChanged: if (atYEnd && !app.view.loading) app.loadMore()
             onCountChanged: if (count > 0 && contentHeight <= height && !app.view.loading) app.loadMore()
-            footer: Label {
+            footer: PlainLabel {
                 width: list.width
                 horizontalAlignment: Text.AlignHCenter
                 padding: 12
@@ -54,14 +54,14 @@ Rectangle {
                             anchors.fill: parent
                             anchors.leftMargin: 16
                             anchors.rightMargin: 16
-                            Label {
+                            PlainLabel {
                                 Layout.fillWidth: true
                                 text: row.label
                                 font.weight: Font.Bold
                                 font.pixelSize: kind === "week" ? 15 : 12
                                 color: kind === "week" ? app.palette.fg : app.palette.muted
                             }
-                            Label {
+                            PlainLabel {
                                 text: row.total
                                 font.weight: Font.Bold
                                 font.pixelSize: kind === "week" ? 15 : 12

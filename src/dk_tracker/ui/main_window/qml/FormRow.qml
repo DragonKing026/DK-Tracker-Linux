@@ -12,7 +12,7 @@ RowLayout {
     Layout.fillWidth: true
     spacing: 12
 
-    Label {
+    PlainLabel {
         id: caption
         Layout.preferredWidth: row.labelWidth
         Layout.alignment: Qt.AlignTop

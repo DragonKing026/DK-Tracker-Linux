@@ -13,7 +13,7 @@ Panel {
         id: undoRow
         anchors.centerIn: parent
         spacing: 16
-        Label { text: app.view.undo; color: app.palette.fg }
+        PlainLabel { text: app.view.undo; color: app.palette.fg }
         Btn {
             objectName: "undo"
             variant: "primary"

@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QLabel
 
 from dk_tracker.core.i18n import Translator
 from dk_tracker.core.tracker import Snapshot
-from dk_tracker.ui.recent import RecentList
+from dk_tracker.ui.recent import EntryRow, RecentList, plain_tooltip
 
 from ..core.fakes import NOW, make_entry
 
@@ -195,3 +195,12 @@ def test_escape_clears_the_search_first(qtbot):
 def test_search_field_speaks_english(qtbot):
     recent = make(qtbot, t=Translator("en"))
     assert recent.search.placeholderText() == "Search all entries…"
+
+
+def test_markup_in_texts_from_kimai_is_shown_as_written(qapp):
+    entry = replace(make_entry(1, NOW, NOW), description="<b>a</b>", project_name="<i>p</i>")
+    row = EntryRow(entry, UTC, Translator("pl"), allowed=True)
+    assert row.description.text() == "<b>a</b>"
+    assert row.description.textFormat() == Qt.TextFormat.PlainText
+    assert "&lt;b&gt;" in row.description.toolTip()
+    assert plain_tooltip("zwykły opis\n2 > 1") == "zwykły opis\n2 > 1"

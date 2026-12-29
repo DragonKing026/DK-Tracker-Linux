@@ -85,14 +85,14 @@ Item {
     }
     Column {
         anchors.centerIn: parent
-        Label {
+        PlainLabel {
             anchors.horizontalCenter: parent.horizontalCenter
             text: ring.total
             font.pixelSize: 20
             font.weight: Font.Bold
             color: app.palette.fg
         }
-        Label {
+        PlainLabel {
             anchors.horizontalCenter: parent.horizontalCenter
             text: ring.caption
             font.pixelSize: 12

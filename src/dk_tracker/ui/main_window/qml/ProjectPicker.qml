@@ -56,7 +56,7 @@ SelectButton {
                             implicitWidth: 9; implicitHeight: 9; radius: 5
                             color: item.color || app.palette.muted
                         }
-                        Label {
+                        PlainLabel {
                             Layout.fillWidth: true
                             text: item.name
                             elide: Text.ElideRight

@@ -82,7 +82,7 @@ Rectangle {
                     tip: app.texts.sumPrevious || ""
                     onClicked: app.calendarPage.step(-1)
                 }
-                Label {
+                PlainLabel {
                     objectName: "calendarLabel"
                     Layout.minimumWidth: 150
                     horizontalAlignment: Text.AlignHCenter
@@ -104,7 +104,7 @@ Rectangle {
                     enabled: !view.d.isToday
                     onClicked: app.calendarPage.today()
                 }
-                Label {
+                PlainLabel {
                     Layout.leftMargin: 8
                     visible: view.d.loading
                     text: app.texts.loading || ""
@@ -132,7 +132,7 @@ Rectangle {
                     Column {
                         width: parent.width
                         anchors.verticalCenter: parent.verticalCenter
-                        Label {
+                        PlainLabel {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: head.modelData.label
@@ -140,14 +140,14 @@ Rectangle {
                             font.weight: head.modelData.today ? Font.Bold : Font.DemiBold
                             color: head.modelData.today ? app.palette.accent : app.palette.fg
                         }
-                        Label {
+                        PlainLabel {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: head.modelData.total || " "
                             font.pixelSize: 11
                             color: app.palette.muted
                         }
-                        Label {  // the public holiday's name, cut short; the whole of it in the tooltip
+                        PlainLabel {  // the public holiday's name, cut short; the whole of it in the tooltip
                             objectName: "calendarHoliday"
                             visible: view.d.holidaysOn
                             width: parent.width
@@ -162,8 +162,7 @@ Rectangle {
                         }
                     }
                     HoverHandler { id: headHover }
-                    ToolTip.visible: headHover.hovered && head.modelData.holiday !== ""
-                    ToolTip.text: head.modelData.holiday
+                    PlainTip { visible: headHover.hovered && head.modelData.holiday !== ""; text: head.modelData.holiday }
                 }
             }
         }
@@ -251,7 +250,7 @@ Rectangle {
                             width: grid.width - view.gutter; height: 1
                             color: app.palette.divider; opacity: 0.4
                         }
-                        Label {
+                        PlainLabel {
                             visible: index > 0 && index < 24
                             width: view.gutter - 8
                             y: -height / 2
@@ -332,7 +331,7 @@ Rectangle {
                     color: Qt.rgba(tone.r, tone.g, tone.b, 0.22)
                     border.width: 1
                     border.color: app.palette.accent
-                    Label {
+                    PlainLabel {
                         x: 8
                         y: 2
                         text: ghost.text()
