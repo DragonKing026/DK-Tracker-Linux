@@ -5,7 +5,7 @@ tags: [integracja, ci, wydanie, github, bezpieczenstwo]
 status_integracji: w-uzyciu
 wersja: "akcje: checkout@v4 i v7, setup-python@v5, flatpak-builder@v6, ghaction-import-gpg@v6, upload-pages-artifact@v3, deploy-pages@v4, action-gh-release@v2"
 utworzono: 2026-09-26 11:57
-zaktualizowano: 2026-11-20 10:41
+zaktualizowano: 2026-12-29 14:30
 ---
 
 # GitHub Actions
@@ -37,7 +37,7 @@ szersze uprawnienia (`security-events: write`, `id-token: write`) tylko w zadani
 - **CodeQL** — język `python`, `build-mode: none` (Python nie wymaga budowy). Kod QML i skrypty powłoki poza zakresem.
 - **gitleaks 8.30.1** — pobierany z wydania z weryfikacją sumy SHA-256 (suma z `gitleaks_8.30.1_checksums.txt`),
   skanuje całą historię (`fetch-depth: 0`). Fałszywy alarm: `Fingerprint` w `.gitleaksignore`, nie wyłączanie kroku.
-- **zizmor 1.30.1** — `pipx run zizmor==1.30.1 --offline --min-severity low .github/workflows`; to samo uruchomisz
+- **zizmor 1.33.1** — `pipx run zizmor==1.33.1 --offline --min-severity low .github/workflows`; to samo uruchomisz
   lokalnie. Wyjątek zizmor tylko komentarzem `# zizmor: ignore[<reguła>]` z uzasadnieniem (np. `self-repository`
   w `wydanie.yml`: forma `./` jest sprawdzana testem pakietu).
 - **Scorecard** — wynik i odznaka na
@@ -189,19 +189,18 @@ wołała go po tagu). Pilnuje tego `test_every_action_is_pinned_to_a_commit`
 
 | Akcja | Wersja | Commit |
 | --- | --- | --- |
-| actions/checkout | v4.4.0 | `11d5960a326750d5838078e36cf38b85af677262` |
-| actions/checkout (codeql, security, scorecard) | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| github/codeql-action (init, analyze, upload-sarif) | v4.38.3 | `24c54180a607b1449ed407dd24f251e4e9147c8d` |
-| ossf/scorecard-action | v2.5.0 | `fa7117db83c52d787ae5a89f350999701505d78e` |
-| actions/setup-python | v5.6.0 | `a26af69be951a213d495a4c3e4e4022e16d87065` |
-| actions/upload-pages-artifact | v4.0.0 | `7b1f4a764d45c48632c6b24a0339c27f5614fb0b` |
-| actions/deploy-pages | v4.0.5 | `d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e` |
-| actions/upload-artifact | v4.6.2 | `ea165f8d65b6e75b540449e92b4886f43607fa02` |
-| actions/download-artifact | v4.3.0 | `d3f86a106a0bac45b974a628896c90dbdf5c8093` |
+| actions/checkout | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| github/codeql-action (init, analyze, upload-sarif) | v4.39.7 | `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` |
+| ossf/scorecard-action | v2.6.0 | `23f22cd43608bae7a1f1fa2603d7314dee9538a5` |
+| actions/setup-python | v7.1.0 | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` |
+| actions/upload-pages-artifact | v5.0.0 | `fc324d3547104276b827a68afc52ff2a11cc49c9` |
+| actions/deploy-pages | v5.0.1 | `368f82528645a54fb793d4d04e342629a3f51346` |
+| actions/upload-artifact | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
+| actions/download-artifact | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
 | actions/attest-build-provenance | v4.2.2 | `4d101475d8b20a2381f78447822ac1eab6504dd8` |
-| crazy-max/ghaction-import-gpg | v6.3.0 | `e89d40939c28e39f97cf32126055eeae86ba74ec` |
+| crazy-max/ghaction-import-gpg | v7.0.0 | `2dc316deee8e90f13e1a351ab510b4d5bc0c82cd` |
 | flatpak/flatpak-github-actions/flatpak-builder | v6.8 | `79327416609af08178ad73b352877e51450790b3` |
-| softprops/action-gh-release | v2.6.2 | `3bb12739c298aeb8a4eeaf626c5b8d85266b0e65` |
+| softprops/action-gh-release | v3.0.4 | `8a0cd651e5b2365bd640854a3fa5dfc70e4875f3` |
 
 Aktualizacje proponuje Dependabot (co tydzień jeden pull request). Ręcznie: przejrzeć zmiany między wersjami w
 repozytorium akcji, potem
