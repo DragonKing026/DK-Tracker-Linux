@@ -60,6 +60,11 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.10.25" date="2026-12-29">
+      <description>
+        <p>Security and stability: texts from the server are always shown as plain text, server responses have a size and time limit, and request addresses are no longer written to the log. Updated bundled libraries, including the list of trusted certificate authorities.</p>
+      </description>
+    </release>
     <release version="0.10.24" date="2026-11-20">
       <description>
         <p>Calendar: it opens at the hour of the earliest entry of the days shown, not at the empty night hours. Summaries: "days with entries" instead of the ambiguous "with entries".</p>
