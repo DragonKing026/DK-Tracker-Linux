@@ -2,19 +2,19 @@
 noteId: "7475717c978f4aeeafc0e1a853cf8761"
 tytul: "Audyt bezpieczeństwa i aktualizacje (2026-12)"
 numer: "0093"
-status: do-zrobienia
+status: zrobione
 priorytet: p1
 tags: [todo, bezpieczenstwo, zaleznosci]
 zalezy_od: []
 utworzono: 2026-12-29 14:00
-zaktualizowano: 2026-12-29 14:00
-zamknieto:
+zaktualizowano: 2026-12-29 14:02
+zamknieto: 2026-12-29 14:02
 ---
 
 # 0093 — Audyt bezpieczeństwa i aktualizacje (2026-12)
 
 > [!info] Status
-> **do-zrobienia** · priorytet **p1** · [← tablica zadań](../../README.md)
+> **zrobione** · priorytet **p1** · [← tablica zadań](../../README.md)
 
 ## Cel
 
@@ -51,6 +51,7 @@ Brak osobnych plików.
 ### 2026-12-29 14:00
 
 - Utworzono zadanie.
+- **14:02** Testy, lint i audyty zielone; poprawki w gałęzi maintenance/2026-12-29.
 
 ## Wynik
 

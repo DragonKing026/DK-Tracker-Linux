@@ -3,7 +3,7 @@ noteId: "cac7a114c5cb4e29b37b72cfb350f540"
 tytul: Tablica zadań
 tags: [todo, tablica]
 utworzono: 2026-09-25 17:14
-zaktualizowano: 2026-12-29 14:01
+zaktualizowano: 2026-12-29 14:02
 ---
 
 # Tablica zadań
@@ -33,7 +33,6 @@ przenoszony (skill [zmien-status-zadania](../.claude/skills/zmien-status-zadania
 | --- | --- | --- | --- | --- |
 | 0020 | [Testy ręczne na GNOME (tacka, okno, Flatpak)](DO-ZROBIENIA/0020-testy-gnome/todo.md) | 📋 do-zrobienia | p2 | [0004](ZROBIONE/0004-prototyp-tacki-i-okna/todo.md) ✅ |
 | 0062 | [0.9.2: pełna aplikacja „DK Tracker”, tacka jako opcja — do omówienia](DO-ZROBIENIA/0062-aplikacja-ws-tracker/todo.md) | 💡 pomysl | p2 | [0056](ZROBIONE/0056-identyfikator-i-wydawca/todo.md) ✅ |
-| 0093 | [Audyt bezpieczeństwa i aktualizacje (2026-12)](DO-ZROBIENIA/0093-audyt-bezpieczenstwa-2026-12/todo.md) | 📋 do-zrobienia | p1 | — |
 
 ## Zrobione
 
@@ -128,6 +127,7 @@ przenoszony (skill [zmien-status-zadania](../.claude/skills/zmien-status-zadania
 | 0090 | [Każdy wpis w kalendarzu z czytelnym tytułem](ZROBIONE/0090-wiersz-tytulu-w-kalendarzu/todo.md) | ✅ zrobione | 2026-11-20 13:13 |
 | 0091 | [Kalendarz otwiera się na pierwszym wpisie](ZROBIONE/0091-kalendarz-od-pierwszego-wpisu/todo.md) | ✅ zrobione | 2026-11-20 13:56 |
 | 0092 | [Wyraźny podpis „dni z wpisami” w podsumowaniach](ZROBIONE/0092-podpis-dni-z-wpisami/todo.md) | ✅ zrobione | 2026-11-20 13:56 |
+| 0093 | [Audyt bezpieczeństwa i aktualizacje (2026-12)](ZROBIONE/0093-audyt-bezpieczenstwa-2026-12/todo.md) | ✅ zrobione | 2026-12-29 14:02 |
 
 <!-- tablica:end -->
 
