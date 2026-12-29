@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from .errors import ApiError, ErrorKind
+from .http_limits import fetch
 from .models import Activity, Customer, Entry, EntryDetails, Project, Tag, User
 
 
@@ -36,7 +37,7 @@ class KimaiClient:
 
     def _request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
         try:
-            response = self._http.request(method, path, **kwargs)
+            response = fetch(self._http, method, path, **kwargs)
         except httpx.TransportError as error:
             raise ApiError.from_transport(error, secret=self._token) from None
         if response.is_success:

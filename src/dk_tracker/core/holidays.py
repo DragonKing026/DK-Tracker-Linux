@@ -19,9 +19,11 @@ from typing import Any
 import httpx
 
 from .errors import ApiError, ErrorKind
+from .http_limits import fetch
 
 BASE_URL = "https://date.nager.at"
 YEARS_BEFORE, YEARS_AFTER = 1, 1  # the year before, this one and the next
+MAX_BYTES = 2_000_000  # a year of holidays is some 20 kB
 SEPARATOR = " · "  # two holidays of one day, in one name
 STAMP = "%Y-%m-%d %H:%M"
 
@@ -181,7 +183,7 @@ class HolidayService:
     @staticmethod
     def _get(http: httpx.Client, path: str) -> Any:
         try:
-            response = http.get(path)
+            response = fetch(http, "GET", path, max_bytes=MAX_BYTES)
         except httpx.TransportError as error:
             raise ApiError.from_transport(error) from None
         if not response.is_success:
