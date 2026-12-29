@@ -64,7 +64,7 @@ jobs:
         run: >-
           flatpak/publikuj.sh repo site "https://dragonking026.github.io/DK-Tracker-Linux"
           "${{ steps.gpg.outputs.fingerprint }}"
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v4.0.0 (pins upload-artifact by SHA itself)
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1 (pins upload-artifact by SHA itself)
         with:
           path: site
       - name: Paczka dla wydania
