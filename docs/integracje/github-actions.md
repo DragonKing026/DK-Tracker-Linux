@@ -184,7 +184,8 @@ Użyte akcje:
 akcje GitHuba i trzy wymienione niżej, wymóg pełnego SHA), a zadanie z akcjami firm trzecich dostaje klucz prywatny GPG
 —
 przesunięty tag nie zmieni uruchamianego kodu. Wymóg obejmuje też akcje wywoływane **wewnątrz** akcji złożonych
-(composite), dlatego `upload-pages-artifact` jest w wersji v4.0.0, która sama przypina `upload-artifact` do SHA (v3
+(composite), dlatego `upload-pages-artifact` jest w wersji v4 lub nowszej, która sama przypina `upload-artifact` do SHA
+(v3
 wołała go po tagu). Pilnuje tego `test_every_action_is_pinned_to_a_commit`
 ([test_pakiet.py](../../tests/test_pakiet.py)).
 
@@ -194,14 +195,14 @@ wołała go po tagu). Pilnuje tego `test_every_action_is_pinned_to_a_commit`
 | github/codeql-action (init, analyze, upload-sarif) | v4.39.7 | `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` |
 | ossf/scorecard-action | v2.6.0 | `23f22cd43608bae7a1f1fa2603d7314dee9538a5` |
 | actions/setup-python | v7.1.0 | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` |
-| actions/upload-pages-artifact | v5.0.0 | `fc324d3547104276b827a68afc52ff2a11cc49c9` |
+| actions/upload-pages-artifact | v5.0.1 | `184611a949513b20f61dfa428290541c8711cfdf` |
 | actions/deploy-pages | v5.0.1 | `368f82528645a54fb793d4d04e342629a3f51346` |
 | actions/upload-artifact | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
 | actions/download-artifact | v8.0.2 | `9000827ccba6bdab643e8b6fd33ac0654aef8333` |
 | actions/attest-build-provenance | v4.2.2 | `4d101475d8b20a2381f78447822ac1eab6504dd8` |
-| crazy-max/ghaction-import-gpg | v7.0.0 | `2dc316deee8e90f13e1a351ab510b4d5bc0c82cd` |
+| crazy-max/ghaction-import-gpg | v7.1.0 | `a5df6135843fedd691afbe38f541d68ee155b7fb` |
 | flatpak/flatpak-github-actions/flatpak-builder | v6.8 | `79327416609af08178ad73b352877e51450790b3` |
-| softprops/action-gh-release | v3.0.4 | `8a0cd651e5b2365bd640854a3fa5dfc70e4875f3` |
+| softprops/action-gh-release | v3.1.0 | `b8fc24e13ab96efed5a0dd7ec0e96411a26065e3` |
 
 Aktualizacje proponuje Dependabot (co tydzień jeden pull request). Ręcznie: przejrzeć zmiany między wersjami w
 repozytorium akcji, potem
