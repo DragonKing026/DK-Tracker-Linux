@@ -198,7 +198,26 @@ def test_release_builds_in_the_same_container_as_the_local_script():
 
 def test_release_runs_only_for_version_tags():
     triggers = workflow("wydanie.yml")[True]  # YAML 1.1 reads the key "on" as True
-    assert triggers == {"push": {"tags": ["v*"]}}
+    assert triggers == {"push": {"tags": ["v*"]}, "workflow_dispatch": None}
+    # Started by hand on a branch it must stop at the tag check, before the GPG key is imported.
+    steps = workflow("wydanie.yml")["jobs"]["flatpak"]["steps"]
+    tag_check = next(
+        i for i, step in enumerate(steps) if '"v$version" != "$GITHUB_REF_NAME"' in step.get("run", "")
+    )
+    key = next(i for i, step in enumerate(steps) if "import-gpg" in step.get("uses", ""))
+    assert tag_check < key
+
+
+def test_one_click_release_tags_main_only_after_the_tests():
+    data = workflow("wydaj.yml")
+    assert data[True] == {"workflow_dispatch": None}
+    assert data["permissions"] == {"contents": "read"}
+    assert data["jobs"]["testy"]["if"] == "github.ref == 'refs/heads/main'"
+    assert data["jobs"]["testy"]["uses"] == "./.github/workflows/testy.yml"
+    assert data["jobs"]["tag"]["needs"] == "testy"
+    script = data["jobs"]["tag"]["steps"][-1]["run"]
+    assert "strona.yml/runs?head_sha=$GITHUB_SHA" in script  # Pages keeps the first deployment of a commit
+    assert 'gh workflow run wydanie.yml --ref "$tag"' in script
 
 
 # -- Final review of Plan 4: release order, gates and permissions -------------------
@@ -249,7 +268,7 @@ def test_every_action_is_pinned_to_a_commit():
     """A moved tag must not change the code (the release job holds the GPG key); the repo requires it."""
     import re
 
-    for name in ("testy.yml", "wydanie.yml", "strona.yml"):
+    for name in ("testy.yml", "wydaj.yml", "wydanie.yml", "strona.yml"):
         for job in workflow(name)["jobs"].values():
             for step in job.get("steps", []):
                 uses = step.get("uses", "")

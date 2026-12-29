@@ -9,6 +9,7 @@ name: Wydanie
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch: # started by wydaj.yml on the new tag; from a branch the tag check below stops it
 permissions:
   contents: read
 concurrency:

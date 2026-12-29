@@ -1,0 +1,51 @@
+# One-click release, started by the owner: Actions -> Wydaj -> Run workflow (branch main).
+# Runs the tests, tags the commit with the version from pyproject.toml and starts wydanie.yml on that tag.
+# (A tag pushed by GITHUB_TOKEN starts no workflow, hence the explicit dispatch.)
+name: Wydaj
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wydaj
+  cancel-in-progress: false
+jobs:
+  testy:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/testy.yml # zizmor: ignore[self-repository]
+  tag:
+    needs: testy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # the tag
+      actions: write # starts wydanie.yml, reads the runs of strona.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag wersji i start wydania
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Zła wersja: $version" >&2
+            exit 1
+          fi
+          tag="v$version"
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" > /dev/null 2>&1; then
+            echo "::error::$tag już istnieje: najpierw podbij wersję na main" >&2
+            exit 1
+          fi
+          # GitHub Pages keeps the first deployment of a commit: if strona.yml already ran for this one,
+          # the release would not reach the Flatpak repository (release 0.10.9).
+          runs="$(gh api "repos/$GH_REPO/actions/workflows/strona.yml/runs?head_sha=$GITHUB_SHA" --jq .total_count)"
+          if [ "$runs" != 0 ]; then
+            echo "::error::Dla tego commita działał już workflow Strona. Dodaj na main kolejny commit i spróbuj ponownie." >&2
+            exit 1
+          fi
+          gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" > /dev/null
+          gh workflow run wydanie.yml --ref "$tag"
+          echo "Tag $tag, workflow Wydanie uruchomiony." >> "$GITHUB_STEP_SUMMARY"
