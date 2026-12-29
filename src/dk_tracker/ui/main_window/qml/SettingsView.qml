@@ -52,14 +52,14 @@ ScrollView {
         x: 24
         spacing: 12
 
-        Label {
+        PlainLabel {
             Layout.topMargin: 20
             text: app.texts.optTitle || ""
             font.pixelSize: 20
             font.weight: Font.Bold
             color: app.palette.fg
         }
-        Label {
+        PlainLabel {
             objectName: "settingsNotConfigured"
             visible: !app.view.configured
             Layout.fillWidth: true
@@ -68,7 +68,7 @@ ScrollView {
             color: app.palette.muted
         }
 
-        component Hint: Label {
+        component Hint: PlainLabel {
             Layout.fillWidth: true
             Layout.leftMargin: page.labelWidth + 12  // under the field, past the label column
             Layout.topMargin: -6
@@ -106,8 +106,8 @@ ScrollView {
                     anchors.leftMargin: token.leftPadding
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 10
-                    Label { text: "••••••••••••••••"; color: app.palette.fg }
-                    Label { text: app.texts.optTokenStored || ""; color: app.palette.muted; font.pixelSize: 12 }
+                    PlainLabel { text: "••••••••••••••••"; color: app.palette.fg }
+                    PlainLabel { text: app.texts.optTokenStored || ""; color: app.palette.muted; font.pixelSize: 12 }
                 }
             }
         }
@@ -220,7 +220,7 @@ ScrollView {
             Check { id: showTray; objectName: "settingsShowTray"; text: app.texts.optShowTray || "" }
         }
 
-        Label {
+        PlainLabel {
             objectName: "settingsWarning"
             visible: page.form.warning !== ""
             Layout.fillWidth: true
@@ -228,7 +228,7 @@ ScrollView {
             text: page.form.warning
             color: app.palette.danger
         }
-        Label {
+        PlainLabel {
             objectName: "settingsStatus"
             visible: page.form.status !== ""
             Layout.fillWidth: true
@@ -280,33 +280,33 @@ ScrollView {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 4
-                    Label {
+                    PlainLabel {
                         text: app.texts.optAbout || ""
                         font.pixelSize: 12
                         color: app.palette.muted
                     }
                     RowLayout {
                         spacing: 10
-                        Label {
+                        PlainLabel {
                             text: app.texts.appName || "DK Tracker"
                             font.pixelSize: 17
                             font.weight: Font.Bold
                             color: app.palette.fg
                         }
-                        Label {
+                        PlainLabel {
                             objectName: "settingsVersion"
                             Layout.alignment: Qt.AlignBaseline
                             text: (app.texts.optVersion || "{version}").replace("{version}", page.form.version)
                             color: app.palette.muted
                         }
                     }
-                    Label {
+                    PlainLabel {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: app.texts.optAboutText || ""
                         color: app.palette.fg
                     }
-                    Label {
+                    PlainLabel {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: app.texts.optLicense || ""

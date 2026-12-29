@@ -18,7 +18,7 @@ ComboBox {
         width: 14
         height: 14
     }
-    contentItem: Label {
+    contentItem: PlainLabel {
         leftPadding: 0
         rightPadding: combo.indicator.width + 8
         text: combo.displayText
@@ -50,7 +50,7 @@ ComboBox {
         width: ListView.view ? ListView.view.width : combo.width
         highlighted: combo.highlightedIndex === index
         HoverHandler { cursorShape: Qt.PointingHandCursor }
-        contentItem: Label {
+        contentItem: PlainLabel {
             text: model[combo.textRole]
             elide: Text.ElideRight
             color: app.palette.fg

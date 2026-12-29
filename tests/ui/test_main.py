@@ -34,10 +34,12 @@ def test_a_stale_server_name_is_taken_over(qtbot):
 def test_log_file_rotates_and_says_where_it_is(tmp_path):
     path = setup_logging(tmp_path / "state", level=logging.INFO)
     logging.getLogger("dk_tracker.test").info("hello")
+    logging.getLogger("httpx").info("GET https://kimai.test/api/timesheets?term=secret")
     for handler in logging.getLogger().handlers:
         handler.flush()
     assert path == tmp_path / "state" / "dk-tracker.log"
     assert "hello" in path.read_text(encoding="utf-8")
+    assert "secret" not in path.read_text(encoding="utf-8")  # request addresses stay out of the log
     logging.getLogger().handlers.clear()
 
 

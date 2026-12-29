@@ -35,7 +35,7 @@ SelectButton {
             RowLayout {
                 Layout.fillWidth: true
                 IconButton { glyph: "chevron_left"; onClicked: field.shift(-1) }
-                Label {
+                PlainLabel {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     font.weight: Font.DemiBold
@@ -48,7 +48,7 @@ SelectButton {
             DayOfWeekRow {
                 Layout.fillWidth: true
                 locale: grid.locale
-                delegate: Label {
+                delegate: PlainLabel {
                     required property string shortName
                     text: shortName
                     horizontalAlignment: Text.AlignHCenter
@@ -75,7 +75,7 @@ SelectButton {
                     color: chosen ? app.palette.control : dayHover.hovered ? app.palette.control_hover : "transparent"
                     border.width: chosen || model.today ? 1 : 0
                     border.color: chosen ? app.palette.accent : app.palette.border
-                    Label {
+                    PlainLabel {
                         anchors.centerIn: parent
                         text: model.day
                         font.weight: parent.chosen ? Font.Bold : Font.Normal
@@ -83,8 +83,7 @@ SelectButton {
                              : model.month === grid.month ? app.palette.fg : app.palette.placeholder
                     }
                     HoverHandler { id: dayHover; cursorShape: Qt.PointingHandCursor }
-                    ToolTip.visible: dayHover.hovered && holiday !== ""
-                    ToolTip.text: holiday
+                    PlainTip { visible: dayHover.hovered && parent.holiday !== ""; text: parent.holiday }
                 }
                 onClicked: function (date) { field.value = field.iso(date); field.edited(); picker.close() }
             }

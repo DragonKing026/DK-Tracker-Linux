@@ -91,7 +91,7 @@ ScrollView {
                     tip: app.texts.sumPrevious || ""
                     onClicked: app.summaryPage.step(-1)
                 }
-                Label {
+                PlainLabel {
                     objectName: "summaryLabel"
                     visible: page.d.kind !== "range"
                     Layout.minimumWidth: 150
@@ -109,7 +109,7 @@ ScrollView {
                     value: page.d.first || ""
                     onEdited: app.summaryPage.setRange(value, rangeLast.value)
                 }
-                Label { visible: page.d.kind === "range"; text: "–"; color: app.palette.muted }
+                PlainLabel { visible: page.d.kind === "range"; text: "–"; color: app.palette.muted }
                 DateField {
                     id: rangeLast
                     objectName: "summaryRangeLast"
@@ -131,7 +131,7 @@ ScrollView {
                     enabled: !page.d.isToday
                     onClicked: app.summaryPage.today()
                 }
-                Label {
+                PlainLabel {
                     objectName: "summaryLoading"
                     Layout.leftMargin: 8
                     visible: page.d.loading && page.d.loaded  // a new period says it in the chart
@@ -185,7 +185,7 @@ ScrollView {
                 y: 16
                 width: parent.width - 32
                 spacing: 8
-                Label {
+                PlainLabel {
                     text: page.d.unit === "month" ? app.texts.sumChartMonths || "" : app.texts.sumChartDays || ""
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
@@ -217,7 +217,7 @@ ScrollView {
                 spacing: 12
                 RowLayout {
                     Layout.fillWidth: true
-                    Label {
+                    PlainLabel {
                         Layout.fillWidth: true
                         text: app.texts.sumBreakdown || ""
                         font.pixelSize: 13
@@ -276,7 +276,7 @@ ScrollView {
                                 paid: modelData.paid
                             }
                         }
-                        Label {
+                        PlainLabel {
                             visible: !page.d.loaded || page.d.empty
                             Layout.topMargin: 12
                             text: page.d.loaded ? app.texts.sumEmpty || "" : app.texts.loading || ""
@@ -308,7 +308,7 @@ ScrollView {
             y: 14
             width: parent.width - 28
             spacing: 4
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 text: tile.label
                 font.pixelSize: 12
@@ -317,13 +317,13 @@ ScrollView {
             }
             RowLayout {
                 spacing: 6
-                Label {
+                PlainLabel {
                     text: tile.value
                     font.pixelSize: 22
                     font.weight: Font.Bold
                     color: app.palette.fg
                 }
-                Label {
+                PlainLabel {
                     visible: tile.extra !== ""
                     Layout.alignment: Qt.AlignBaseline
                     text: tile.extra
@@ -345,7 +345,7 @@ ScrollView {
                     color: tile.barColor
                 }
             }
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 visible: tile.note !== ""
                 text: tile.note
@@ -397,10 +397,9 @@ ScrollView {
                 radius: 5
                 color: share.color || app.palette.muted
             }
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 elide: Text.ElideRight
-                textFormat: Text.PlainText
                 text: share.detail ? share.name + "  ·  " + share.detail : share.name
                 font.pixelSize: share.header ? 12 : 14
                 color: share.header ? app.palette.muted : app.palette.fg
@@ -416,7 +415,7 @@ ScrollView {
             color: app.palette.divider
         }
     }
-    component Cell: Label {
+    component Cell: PlainLabel {
         property bool header: false
         property bool strong: false
         Layout.preferredWidth: width
@@ -426,7 +425,7 @@ ScrollView {
         color: header || !strong ? app.palette.muted : app.palette.fg
         elide: Text.ElideLeft
     }
-    component Empty: Label {
+    component Empty: PlainLabel {
         anchors.centerIn: parent
         text: app.texts.sumEmpty || ""
         color: app.palette.muted

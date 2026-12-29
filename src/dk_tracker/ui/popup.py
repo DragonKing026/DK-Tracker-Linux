@@ -505,5 +505,6 @@ class QuickWindow(QWidget):
     def _message(name: str) -> QLabel:
         label = QLabel(objectName=name)
         label.setWordWrap(True)
+        label.setTextFormat(Qt.TextFormat.PlainText)  # errors quote Kimai's answer
         label.hide()
         return label

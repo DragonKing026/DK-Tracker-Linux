@@ -32,7 +32,7 @@ Rectangle {
                 implicitWidth: label.implicitWidth + 24
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
                 onClicked: if (!active) segmented.chosen(modelData.code)
-                contentItem: Label {
+                contentItem: PlainLabel {
                     id: label
                     text: option.modelData.label
                     horizontalAlignment: Text.AlignHCenter

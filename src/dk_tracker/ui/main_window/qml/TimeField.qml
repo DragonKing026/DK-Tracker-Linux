@@ -45,7 +45,7 @@ SelectButton {
                     width: ListView.view.width
                     height: 32
                     HoverHandler { cursorShape: Qt.PointingHandCursor }
-                    contentItem: Label {
+                    contentItem: PlainLabel {
                         text: field.pad(cell.modelData)
                         horizontalAlignment: Text.AlignHCenter
                         font.weight: cell.isChosen ? Font.Bold : Font.Normal

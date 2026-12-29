@@ -5,7 +5,7 @@ tags: [integracja, swieta, api]
 status_integracji: w-uzyciu
 wersja: API v3
 utworzono: 2026-11-20 12:31
-zaktualizowano: 2026-11-20 12:35
+zaktualizowano: 2026-12-29 14:30
 ---
 
 # Nager.Date — święta państwowe
@@ -67,6 +67,8 @@ sequenceDiagram
 - `types` może zawierać nie tylko `Public` (np. `Bank`, `Optional`); dzień wolny to `Public`.
 - Ten sam dzień może wystąpić dwa razy (dwa święta jednego dnia) — nazwy łączymy.
 - To wyjątek od zasady „tylko adres Kimai” — [ADR-0009](../decyzje/0009-swieta-z-nager-date.md).
+
+- Odpowiedź za jeden rok jest ograniczona do 2 MB i 60 s ([httpx](httpx.md)).
 
 ## Gdzie w kodzie
 

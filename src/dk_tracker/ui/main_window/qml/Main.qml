@@ -64,7 +64,7 @@ ApplicationWindow {
                     width: 3
                     color: app.palette.danger
                 }
-                Label {
+                PlainLabel {
                     id: errorText
                     anchors.fill: parent
                     anchors.margins: 8

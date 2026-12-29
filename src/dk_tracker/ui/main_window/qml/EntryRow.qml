@@ -33,7 +33,7 @@ Rectangle {
                 implicitWidth: 9; implicitHeight: 9; radius: 5
                 color: row.projectColor
             }
-            Label {
+            PlainLabel {
                 objectName: "rowDescription"
                 Layout.fillWidth: true
                 Layout.minimumWidth: 150
@@ -44,7 +44,7 @@ Rectangle {
                 maximumLineCount: 2  // the whole text in the edit window
                 elide: Text.ElideRight
             }
-            Label {
+            PlainLabel {
                 objectName: "rowWork"
                 Layout.fillWidth: true
                 Layout.minimumWidth: 60
@@ -61,7 +61,7 @@ Rectangle {
                 tip: entry.billable ? (app.texts.billableRowOn || "") : (app.texts.billableRowOff || "")
                 onClicked: app.setBillable(entry.entryId, !entry.billable)
             }
-            Label {
+            PlainLabel {
                 objectName: "rowTimes"
                 Layout.preferredWidth: 110
                 horizontalAlignment: Text.AlignHCenter
@@ -69,7 +69,7 @@ Rectangle {
                 color: app.palette.muted
                 font.features: { "tnum": 1 }
             }
-            Label {
+            PlainLabel {
                 Layout.preferredWidth: 48
                 horizontalAlignment: Text.AlignRight
                 text: entry.total
@@ -108,7 +108,7 @@ Rectangle {
             }
         }
 
-        Label {
+        PlainLabel {
             objectName: "rowError"
             visible: row.rowError !== ""
             text: row.rowError

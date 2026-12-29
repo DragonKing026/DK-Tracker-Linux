@@ -5,7 +5,7 @@ tags: [integracja, qt, python, ui, tray]
 status_integracji: w-uzyciu
 wersja: PySide6 6.11.3; Flatpak — koła PyPI z Qt w środku na org.freedesktop.Platform 26.08 (Python 3.14)
 utworzono: 2026-09-25 17:28
-zaktualizowano: 2026-11-20 10:40
+zaktualizowano: 2026-12-29 14:30
 ---
 
 # Qt 6 / PySide6
@@ -83,6 +83,10 @@ PySide6 jest związany. Moduły i ich źródła: [Flatpak](flatpak.md#qt-w-paczc
 >   (`python3 -m dk_tracker.ui.selfcheck`).
 > - Python w paczce pochodzi z runtime'u (26.08: 3.14), CI testuje na 3.13 — koła PySide6 są `abi3`.
 
+- **Tekst**: `Label` i `Text` w QML oraz `QLabel` same zgadują format (`AutoText`). Teksty z serwera pokazujemy
+  zawsze dosłownie: w QML przez `PlainLabel` i `PlainTip` (podpowiedzi), w Qt Widgets przez
+  `setTextFormat(PlainText)` i `plain_tooltip`. Pilnuje tego
+  [test_plain_text.py](../../tests/ui/main_window/test_plain_text.py).
 - **QML**: `checked` w `Button` jest `FINAL` — własna właściwość musi mieć inną nazwę (`active`). Brak klucza w mapie
   `QVariantMap` to tylko ostrzeżenie w QML — `MainBridge` zakłada wszystkie klucze od startu, a test pada na każdym
   ostrzeżeniu przy ładowaniu. Wiersze `ListView` mają tylko rodzica wizualnego, więc `findChild` ich nie widzi —

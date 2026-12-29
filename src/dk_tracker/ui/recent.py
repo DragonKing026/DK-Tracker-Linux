@@ -6,6 +6,7 @@ Kimai until the field is cleared; the controller runs the query and hands the re
 
 from __future__ import annotations
 
+import html
 from collections.abc import Callable
 from datetime import datetime, tzinfo
 
@@ -37,6 +38,14 @@ COLLAPSED_LINES = 2.5  # the add-on shows two; the cut half line tells that more
 UNLIMITED = 16777215  # QWIDGETSIZE_MAX
 
 
+def plain_tooltip(text: str) -> str:
+    """A tooltip has no text format to set and guesses one: a text that may look like markup goes in
+    as markup with everything escaped, so it reads as it was written."""
+    if "<" not in text and "&" not in text:
+        return text
+    return f'<p style="white-space: pre-wrap">{html.escape(text)}</p>'
+
+
 class EntryRow(QFrame):
     toggled = Signal()  # a click on the row (not on its buttons) expands or collapses the description
 
@@ -55,10 +64,12 @@ class EntryRow(QFrame):
         description.setWordWrap(True)
         # Top-aligned: centred text in a height-limited label is clipped at the top as well.
         description.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
-        description.setToolTip(entry.description)
+        description.setToolTip(plain_tooltip(entry.description))
         self.set_expanded(expanded)
         meta = QLabel(text.meta, objectName="entryMeta")
         meta.setWordWrap(True)
+        for label in (description, meta):  # texts from Kimai: shown as written, never read as markup
+            label.setTextFormat(Qt.TextFormat.PlainText)
         duration = QLabel(text.duration, objectName="entryDuration")
         span = QLabel(text.span, objectName="entrySpan")
         for label in (duration, span):

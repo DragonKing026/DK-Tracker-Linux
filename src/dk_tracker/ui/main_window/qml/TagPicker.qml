@@ -51,7 +51,7 @@ Rectangle {
                     anchors.centerIn: parent
                     spacing: 6
                     Rectangle { implicitWidth: 8; implicitHeight: 8; radius: 4; color: picker.colorOf(modelData) }
-                    Label { text: modelData; color: app.palette.fg; font.pixelSize: 13 }
+                    PlainLabel { text: modelData; color: app.palette.fg; font.pixelSize: 13 }
                     IconButton {
                         visible: picker.enabled
                         implicitWidth: 20
@@ -77,7 +77,7 @@ Rectangle {
             text: app.texts.addTag || ""
             onClicked: { search.text = ""; popup.open(); search.forceActiveFocus() }
         }
-        Label {
+        PlainLabel {
             visible: !picker.enabled && picker.chosen.length === 0
             height: 26
             verticalAlignment: Text.AlignVCenter
@@ -130,7 +130,7 @@ Rectangle {
                     contentItem: RowLayout {
                         spacing: 8
                         Rectangle { implicitWidth: 9; implicitHeight: 9; radius: 5; color: row.modelData.color }
-                        Label {
+                        PlainLabel {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             color: app.palette.fg

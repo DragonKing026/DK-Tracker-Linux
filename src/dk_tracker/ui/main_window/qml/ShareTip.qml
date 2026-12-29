@@ -48,22 +48,21 @@ Popup {
                 radius: 5
                 color: tip.share && tip.share.color ? tip.share.color : app.palette.muted
             }
-            Label {
+            PlainLabel {
                 Layout.fillWidth: true
                 text: tip.share ? tip.share.name : ""
-                textFormat: Text.PlainText
                 font.weight: Font.DemiBold
                 wrapMode: Text.Wrap
                 color: app.palette.fg
             }
-            Label {
+            PlainLabel {
                 Layout.alignment: Qt.AlignTop
                 text: tip.share ? tip.share.time + "  ·  " + tip.share.percent : ""
                 font.weight: Font.DemiBold
                 color: app.palette.fg
             }
         }
-        Label {
+        PlainLabel {
             visible: text !== ""
             Layout.fillWidth: true
             text: tip.share && tip.share.detail ? tip.share.detail : ""
@@ -78,18 +77,17 @@ Popup {
                 required property var modelData
                 Layout.fillWidth: true
                 spacing: 12
-                Label {
+                PlainLabel {
                     Layout.fillWidth: true
                     text: modelData.text
-                    textFormat: Text.PlainText
                     elide: Text.ElideRight
                     font.pixelSize: 13
                     color: app.palette.fg
                 }
-                Label { text: modelData.time; font.pixelSize: 13; color: app.palette.muted }
+                PlainLabel { text: modelData.time; font.pixelSize: 13; color: app.palette.muted }
             }
         }
-        Label {
+        PlainLabel {
             visible: text !== ""
             text: tip.share ? tip.share.more : ""
             font.pixelSize: 12

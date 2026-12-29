@@ -47,7 +47,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 
 def setup_logging(directory: Path, level: int = logging.INFO) -> Path:
-    """A small rotating file next to the app state; tokens and headers are never logged."""
+    """A small rotating file next to the app state; tokens, headers and request addresses are never logged."""
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "dk-tracker.log"
     handler = RotatingFileHandler(path, maxBytes=512_000, backupCount=3, encoding="utf-8")
@@ -55,6 +55,8 @@ def setup_logging(directory: Path, level: int = logging.INFO) -> Path:
     root = logging.getLogger()
     root.addHandler(handler)
     root.setLevel(level)
+    # At INFO httpx logs the address of every request, with the searched text in it.
+    logging.getLogger("httpx").setLevel(max(level, logging.WARNING))
     return path
 
 

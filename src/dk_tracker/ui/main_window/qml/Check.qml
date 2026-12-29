@@ -24,7 +24,7 @@ CheckBox {
             height: 13
         }
     }
-    contentItem: Label {
+    contentItem: PlainLabel {
         leftPadding: box.indicator.width + 10
         text: box.text
         color: box.enabled ? app.palette.fg : app.palette.muted

@@ -3,7 +3,7 @@ noteId: "cac7a114c5cb4e29b37b72cfb350f540"
 tytul: Tablica zadań
 tags: [todo, tablica]
 utworzono: 2026-09-25 17:14
-zaktualizowano: 2026-11-20 13:56
+zaktualizowano: 2026-12-29 14:02
 ---
 
 # Tablica zadań
@@ -127,6 +127,7 @@ przenoszony (skill [zmien-status-zadania](../.claude/skills/zmien-status-zadania
 | 0090 | [Każdy wpis w kalendarzu z czytelnym tytułem](ZROBIONE/0090-wiersz-tytulu-w-kalendarzu/todo.md) | ✅ zrobione | 2026-11-20 13:13 |
 | 0091 | [Kalendarz otwiera się na pierwszym wpisie](ZROBIONE/0091-kalendarz-od-pierwszego-wpisu/todo.md) | ✅ zrobione | 2026-11-20 13:56 |
 | 0092 | [Wyraźny podpis „dni z wpisami” w podsumowaniach](ZROBIONE/0092-podpis-dni-z-wpisami/todo.md) | ✅ zrobione | 2026-11-20 13:56 |
+| 0093 | [Audyt bezpieczeństwa i aktualizacje (2026-12)](ZROBIONE/0093-audyt-bezpieczenstwa-2026-12/todo.md) | ✅ zrobione | 2026-12-29 14:02 |
 
 <!-- tablica:end -->
 

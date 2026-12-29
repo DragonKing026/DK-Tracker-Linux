@@ -36,7 +36,7 @@ Item {
                 height: 1
                 color: app.palette.divider
             }
-            Label {
+            PlainLabel {
                 width: chart.axisWidth - 6
                 y: chart.yOf(modelData.seconds) - height / 2
                 horizontalAlignment: Text.AlignRight
@@ -94,7 +94,7 @@ Item {
                 color: app.palette.fg
                 opacity: 0.55
             }
-            Label {
+            PlainLabel {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: chart.height - chart.labelHeight + 4
                 text: column.bar.label
@@ -174,20 +174,20 @@ Item {
             spacing: 4
             RowLayout {
                 Layout.fillWidth: true
-                Label {
+                PlainLabel {
                     Layout.fillWidth: true
                     text: tip.bar ? tip.bar.title : ""
                     font.weight: Font.DemiBold
                     color: app.palette.fg
                     elide: Text.ElideRight
                 }
-                Label {
+                PlainLabel {
                     text: tip.bar ? tip.bar.total : ""
                     font.weight: Font.DemiBold
                     color: app.palette.fg
                 }
             }
-            Label {  // a daily bar on a public holiday
+            PlainLabel {  // a daily bar on a public holiday
                 visible: text !== ""
                 Layout.fillWidth: true
                 text: tip.bar ? tip.bar.holiday : ""
@@ -209,7 +209,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 6
                         Rectangle { width: 8; height: 8; radius: 4; color: project.modelData.color || app.palette.muted }
-                        Label {
+                        PlainLabel {
                             Layout.fillWidth: true
                             text: project.modelData.name
                             elide: Text.ElideRight
@@ -217,7 +217,7 @@ Item {
                             font.weight: Font.DemiBold
                             color: app.palette.fg
                         }
-                        Label { text: project.modelData.time; font.pixelSize: 13; color: app.palette.fg }
+                        PlainLabel { text: project.modelData.time; font.pixelSize: 13; color: app.palette.fg }
                     }
                     Repeater {
                         model: project.modelData.entries
@@ -226,18 +226,17 @@ Item {
                             Layout.fillWidth: true
                             Layout.leftMargin: 14
                             spacing: 12
-                            Label {
+                            PlainLabel {
                                 Layout.fillWidth: true
                                 text: modelData.text
-                                textFormat: Text.PlainText
                                 elide: Text.ElideRight
                                 font.pixelSize: 12
                                 color: app.palette.fg
                             }
-                            Label { text: modelData.time; font.pixelSize: 12; color: app.palette.muted }
+                            PlainLabel { text: modelData.time; font.pixelSize: 12; color: app.palette.muted }
                         }
                     }
-                    Label {
+                    PlainLabel {
                         visible: text !== ""
                         Layout.leftMargin: 14
                         text: project.modelData.more
@@ -246,7 +245,7 @@ Item {
                     }
                 }
             }
-            Label {
+            PlainLabel {
                 visible: text !== ""
                 Layout.topMargin: 4
                 text: tip.bar ? tip.bar.normText : ""

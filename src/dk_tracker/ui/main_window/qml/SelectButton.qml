@@ -23,7 +23,7 @@ Button {
             Layout.preferredWidth: 15
             Layout.preferredHeight: 15
         }
-        Label {
+        PlainLabel {
             Layout.fillWidth: true
             text: select.text
             elide: Text.ElideRight

@@ -3,9 +3,9 @@ noteId: "e2a2269367b546b8867d23207ac437c4"
 tytul: httpx
 tags: [integracja, http, python]
 status_integracji: w-uzyciu
-wersja: 0.28.1 (PyPI, 2026-09-25)
+wersja: 0.29.0 (PyPI, 2026-12-29)
 utworzono: 2026-09-25 17:39
-zaktualizowano: 2026-09-25 19:02
+zaktualizowano: 2026-12-29 14:30
 ---
 
 # httpx — klient HTTP
@@ -61,7 +61,13 @@ Moduły manifestu generujemy narzędziem
 > - `certifi` ma własny zestaw CA. Firmowe Kimai z certyfikatem wewnętrznego CA nie
 >   przejdzie weryfikacji. Wtedy opcja „użyj systemowego magazynu CA” (`ssl` context
 >   z `/etc/ssl` w runtime) — do rozważenia, gdy wystąpi.
-> - Nigdy nie logujemy nagłówków żądań (token).
+>   Zestaw jest częścią paczki, więc odświeża go tylko nowe wydanie: `flatpak/python3-deps.yaml` sprawdzamy
+>   `pip-audit` (Dependabot tego pliku nie czyta).
+> - Nigdy nie logujemy nagłówków żądań (token). Logger `httpx` ma poziom co najmniej `WARNING`
+>   ([main.py](../../src/dk_tracker/ui/main.py)): na `INFO` zapisuje pełne adresy zapytań, także szukany tekst.
+> - `timeout` ogranicza tylko przerwę między porcjami odpowiedzi. Rozmiar (po dekompresji) i łączny czas ogranicza
+>   [http_limits.py](../../src/dk_tracker/core/http_limits.py): 50 MB i 60 s, dla świąt 2 MB. Każde zapytanie
+>   idzie przez `fetch`.
 
 ## Gdzie w kodzie
 

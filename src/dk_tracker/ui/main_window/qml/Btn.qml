@@ -31,7 +31,7 @@ Button {
                 width: 15
                 height: 15
             }
-            Label {
+            PlainLabel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.text
                 font: button.font

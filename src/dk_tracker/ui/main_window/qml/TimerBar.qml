@@ -142,7 +142,7 @@ Rectangle {
                 placeholderText: app.texts.fromLabel || ""
                 onEdited: if (bar.running && value !== app.view.begin) app.runningBegin(value)
             }
-            Label {
+            PlainLabel {
                 objectName: "clock"
                 visible: bar.running
                 text: app.view.clock
@@ -186,7 +186,7 @@ Rectangle {
                 objectName: "manualFrom"
                 placeholderText: app.texts.fromLabel || ""
             }
-            Label { text: "–"; color: app.palette.muted }
+            PlainLabel { text: "–"; color: app.palette.muted }
             TimeField {
                 id: manualTo
                 objectName: "manualTo"
