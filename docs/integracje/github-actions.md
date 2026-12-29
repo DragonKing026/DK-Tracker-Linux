@@ -5,7 +5,7 @@ tags: [integracja, ci, wydanie, github, bezpieczenstwo]
 status_integracji: w-uzyciu
 wersja: "akcje: checkout@v4 i v7, setup-python@v5, flatpak-builder@v6, ghaction-import-gpg@v6, upload-pages-artifact@v3, deploy-pages@v4, action-gh-release@v2"
 utworzono: 2026-09-26 11:57
-zaktualizowano: 2026-12-29 14:30
+zaktualizowano: 2026-12-29 14:09
 ---
 
 # GitHub Actions
@@ -20,7 +20,8 @@ zaktualizowano: 2026-12-29 14:30
 | Workflow | Kiedy | Co robi |
 | --- | --- | --- |
 | [testy.yml](../../.github/workflows/testy.yml) | push na `main`, pull request | instalacja z sumami, `ruff format --check`, `ruff check`, `pytest` (Qt offscreen), 30 s fuzzingu Atheris, linki, frontmatter, markdownlint |
-| [wydanie.yml](../../.github/workflows/wydanie.yml) | tag `v*` | testy (`testy.yml` jako `workflow_call`), zgodność tagu z `pyproject.toml`, walidacja MetaInfo, klucz GPG, budowa i podpis, Pages, poświadczenie pochodzenia paczki, na końcu wydanie |
+| [wydanie.yml](../../.github/workflows/wydanie.yml) | tag `v*`; start przez `wydaj.yml` | testy (`testy.yml` jako `workflow_call`), zgodność tagu z `pyproject.toml`, walidacja MetaInfo, klucz GPG, budowa i podpis, Pages, poświadczenie pochodzenia paczki, na końcu wydanie |
+| [wydaj.yml](../../.github/workflows/wydaj.yml) | ręcznie, przycisk **Run workflow** | testy, tag `v<wersja>` z `pyproject.toml` i start `wydanie.yml` na tym tagu ([wydania](../procesy/wydania.md)) |
 | [strona.yml](../../.github/workflows/strona.yml) | ręcznie; push na `main` zmieniający stronę | kopia opublikowanego repozytorium Flatpaka (weryfikacja kluczem), ponowny podpis, nowa strona na Pages — bez wydania ([GitHub Pages](github-pages.md)) |
 | [codeql.yml](../../.github/workflows/codeql.yml) | każdy push, pull request, co tydzień | analiza statyczna kodu Pythona (CodeQL), wyniki w Security → Code scanning |
 | [security.yml](../../.github/workflows/security.yml) | każdy push, pull request, co tydzień | gitleaks (sekrety w całej historii) i zizmor (audyt workflowów) |

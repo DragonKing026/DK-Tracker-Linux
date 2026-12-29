@@ -3,7 +3,7 @@ noteId: "947ac69bba214ddcada484a736d2c8fd"
 tytul: Wydania i instalacja
 tags: [proces, wydanie, flatpak]
 utworzono: 2026-09-26 11:58
-zaktualizowano: 2026-10-31 13:10
+zaktualizowano: 2026-12-29 14:09
 ---
 
 # Wydania i instalacja
@@ -47,7 +47,10 @@ Jak wydać nową wersję DK Tracker i jak ją zainstalować. Decyzja o dystrybuc
    pokazuje);
    po polsku opisuje ją commit.
 3. `.venv/bin/pytest` — test spójności wersji ([test_pakiet.py](../../tests/test_pakiet.py)) i reszta.
-4. Commit, potem tag i wypchnięcie (**tylko za zgodą właściciela repozytorium**):
+4. Commit na `main`, potem na GitHubie **Actions → Wydaj → Run workflow** (uruchamia właściciel repozytorium):
+   [wydaj.yml](../../.github/workflows/wydaj.yml) powtarza testy, tworzy tag i startuje wydanie. Odmawia, gdy tag już
+   istnieje albo dla tego commita działała już „Strona” (punkt 6). To samo ręcznie, z tagiem
+   (**tylko za zgodą właściciela repozytorium**):
 
    ```bash
    git tag v<wersja>
