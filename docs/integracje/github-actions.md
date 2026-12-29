@@ -21,7 +21,7 @@ zaktualizowano: 2026-12-29 14:09
 | --- | --- | --- |
 | [testy.yml](../../.github/workflows/testy.yml) | push na `main`, pull request | instalacja z sumami, `ruff format --check`, `ruff check`, `pytest` (Qt offscreen), 30 s fuzzingu Atheris, linki, frontmatter, markdownlint |
 | [wydanie.yml](../../.github/workflows/wydanie.yml) | tag `v*`; start przez `wydaj.yml` | testy (`testy.yml` jako `workflow_call`), zgodność tagu z `pyproject.toml`, walidacja MetaInfo, klucz GPG, budowa i podpis, Pages, poświadczenie pochodzenia paczki, na końcu wydanie |
-| [wydaj.yml](../../.github/workflows/wydaj.yml) | ręcznie, przycisk **Run workflow** | testy, tag `v<wersja>` z `pyproject.toml` i start `wydanie.yml` na tym tagu ([wydania](../procesy/wydania.md)) |
+| [wydaj.yml](../../.github/workflows/wydaj.yml) | push na `main` z wersją bez taga; ręcznie | testy, tag `v<wersja>` z `pyproject.toml` i start `wydanie.yml` na tym tagu ([wydania](../procesy/wydania.md)) |
 | [strona.yml](../../.github/workflows/strona.yml) | ręcznie; push na `main` zmieniający stronę | kopia opublikowanego repozytorium Flatpaka (weryfikacja kluczem), ponowny podpis, nowa strona na Pages — bez wydania ([GitHub Pages](github-pages.md)) |
 | [codeql.yml](../../.github/workflows/codeql.yml) | każdy push, pull request, co tydzień | analiza statyczna kodu Pythona (CodeQL), wyniki w Security → Code scanning |
 | [security.yml](../../.github/workflows/security.yml) | każdy push, pull request, co tydzień | gitleaks (sekrety w całej historii) i zizmor (audyt workflowów) |
