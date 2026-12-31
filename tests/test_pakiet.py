@@ -92,6 +92,19 @@ def module(name: str) -> dict:
     return next(m for m in manifest()["modules"] if isinstance(m, dict) and m["name"] == name)
 
 
+def test_bundled_krb5_has_the_upstream_security_fixes():
+    """Neither Dependabot nor the Qt guard watches this module; never go back below the fixed release."""
+    import re
+
+    from packaging.version import Version
+
+    (source,) = module("krb5")["sources"]
+    found = re.fullmatch(r"https://kerberos\.org/dist/krb5/([0-9.]+)/krb5-([0-9.]+)\.tar\.gz", source["url"])
+    assert found is not None, source["url"]
+    assert found.group(2).startswith(found.group(1) + ".")
+    assert Version(found.group(2)) >= Version("1.22.5")
+
+
 def test_bundled_pyside_and_qt_headers_are_one_version_within_pyproject():
     import re
 
