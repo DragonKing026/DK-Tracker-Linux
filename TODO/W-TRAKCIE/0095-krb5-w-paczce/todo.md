@@ -2,7 +2,7 @@
 noteId: "0dca561818734eb7a8c3e6fa194e155d"
 tytul: "MIT krb5 1.22.5 w paczce i wydanie 0.10.26"
 numer: "0095"
-status: do-zrobienia
+status: w-trakcie
 priorytet: p1
 tags: [todo, bezpieczenstwo, flatpak, zaleznosci]
 zalezy_od: []
@@ -14,7 +14,7 @@ zamknieto:
 # 0095 — MIT krb5 1.22.5 w paczce i wydanie 0.10.26
 
 > [!info] Status
-> **do-zrobienia** · priorytet **p1** · [← tablica zadań](../../README.md)
+> **w-trakcie** · priorytet **p1** · [← tablica zadań](../../README.md)
 
 ## Cel
 
@@ -48,5 +48,6 @@ Brak osobnych plików.
 ### 2026-12-31 06:58
 
 - Utworzono zadanie.
+- **06:58** Start pracy.
 
 ## Wynik
