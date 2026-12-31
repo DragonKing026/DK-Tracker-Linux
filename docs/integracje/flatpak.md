@@ -5,7 +5,7 @@ tags: [integracja, flatpak, dystrybucja, build]
 status_integracji: planowana
 wersja: Flatpak 1.18 (lokalnie); runtime'y na Flathub stan 2026-09-25
 utworzono: 2026-09-25 17:21
-zaktualizowano: 2026-11-20 10:39
+zaktualizowano: 2026-12-31 06:58
 ---
 
 # Flatpak — format dystrybucji
@@ -55,7 +55,7 @@ Od 0.10.20 paczka stoi na **`org.freedesktop.Platform` 26.08** (bez Qt) i niesie
 | Moduł | Skąd | Po co |
 | --- | --- | --- |
 | `python3-deps` | koła PyPI ([python3-deps.yaml](../../flatpak/python3-deps.yaml)) | httpx, jeepney |
-| `krb5` | [MIT Kerberos](https://kerberos.org/dist/) 1.22.2, ze źródeł | `libgssapi_krb5.so.2` — wymaga go QtNetwork, a runtime freedesktop go nie ma |
+| `krb5` | [MIT Kerberos](https://kerberos.org/dist/) 1.22.5, ze źródeł | `libgssapi_krb5.so.2` — wymaga go QtNetwork, a runtime freedesktop go nie ma |
 | `pyside6` | koła `shiboken6` i `pyside6-essentials` z PyPI | PySide6 **z Qt w środku** (biblioteki, QML, wtyczki Wayland/XCB, ICU); narzędzia deweloperskie i zbędne wtyczki usuwa `build-commands` |
 | `qt-sdk` | [oficjalne binaria Qt](https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/) tej samej wersji (qtbase, qtdeclarative, qtwayland w 7z) | tylko na czas budowy: nagłówki i CMake dla `layer-shell-qt`; usuwa je `cleanup` |
 | `extra-cmake-modules` | [KDE Frameworks](https://download.kde.org/stable/frameworks/) 6.31 | tylko na czas budowy `layer-shell-qt` |
@@ -64,7 +64,8 @@ Od 0.10.20 paczka stoi na **`org.freedesktop.Platform` 26.08** (bez Qt) i niesie
 
 Wersję PySide6 i binariów Qt podnosi razem strażnik ([GitHub Actions](github-actions.md),
 [straznik.py](../../flatpak/straznik.py)); zgodność obu wersji i zakresu z `pyproject.toml` sprawdza
-[test_pakiet.py](../../tests/test_pakiet.py). Czy zainstalowana paczka startuje, sprawdza samotest:
+[test_pakiet.py](../../tests/test_pakiet.py). Modułów `krb5`, `extra-cmake-modules` i `layer-shell-qt` nie pilnuje
+żaden automat: nowe wersje sprawdzamy ręcznie przy audycie. Czy zainstalowana paczka startuje, sprawdza samotest:
 
 ```bash
 flatpak run --command=python3 io.github.dragonking026.DK-Tracker-Linux -m dk_tracker.ui.selfcheck

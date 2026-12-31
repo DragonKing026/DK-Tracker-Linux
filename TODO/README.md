@@ -3,7 +3,7 @@ noteId: "cac7a114c5cb4e29b37b72cfb350f540"
 tytul: Tablica zadań
 tags: [todo, tablica]
 utworzono: 2026-09-25 17:14
-zaktualizowano: 2026-12-29 14:10
+zaktualizowano: 2026-12-31 06:58
 ---
 
 # Tablica zadań
@@ -129,6 +129,7 @@ przenoszony (skill [zmien-status-zadania](../.claude/skills/zmien-status-zadania
 | 0092 | [Wyraźny podpis „dni z wpisami” w podsumowaniach](ZROBIONE/0092-podpis-dni-z-wpisami/todo.md) | ✅ zrobione | 2026-11-20 13:56 |
 | 0093 | [Audyt bezpieczeństwa i aktualizacje (2026-12)](ZROBIONE/0093-audyt-bezpieczenstwa-2026-12/todo.md) | ✅ zrobione | 2026-12-29 14:02 |
 | 0094 | [Wydanie jednym przyciskiem w GitHub Actions](ZROBIONE/0094-wydanie-z-actions/todo.md) | ✅ zrobione | 2026-12-29 14:10 |
+| 0095 | [MIT krb5 1.22.5 w paczce i wydanie 0.10.26](ZROBIONE/0095-krb5-w-paczce/todo.md) | ✅ zrobione | 2026-12-31 06:58 |
 
 <!-- tablica:end -->
 
